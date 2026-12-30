@@ -1,6 +1,13 @@
 {
-  "appName": "Web App",
-  "packageName": "com.example.webapp",
-  "orientation": "auto",
-  "permissions": ["internet", "network_state"]
+  "appName": "TyanSetting",
+  "packageName": "com.web2apk.tyansettingnaed",
+  "orientation": "portrait",
+  "permissions": [
+    "notification",
+    "location",
+    "file_manager",
+    "bluetooth",
+    "vibrate",
+    "wifi_state"
+  ]
 }

@@ -1,11 +1,115 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="id">
 <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0">
-    <meta http-equiv="Refresh" content="0; url='https://example.com/'" />
-    <script>window.location.replace("https://example.com/");</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2f2f7">
+<title>Pengaturan — iOS Style</title>
+<style>
+:root{color-scheme:light;--bg:#f2f2f7;--card:rgba(255,255,255,.88);--text:#111116;--muted:#85858d;--line:rgba(60,60,67,.14);--blue:#087cff;--green:#34c759;--red:#ff3b30;--purple:#af52de;--orange:#ff9500;--shadow:0 12px 32px rgba(20,25,45,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;min-height:100vh;transition:background .25s,color .25s}
+body.dark{color-scheme:dark;--bg:#000;--card:rgba(29,29,31,.92);--text:#f5f5f7;--muted:#98989f;--line:rgba(235,235,245,.16);--shadow:0 12px 32px rgba(0,0,0,.28)}
+button,input{font:inherit}button{cursor:pointer;color:inherit}.app{max-width:520px;margin:auto;min-height:100vh;padding:env(safe-area-inset-top) 16px calc(28px + env(safe-area-inset-bottom));}
+.status{display:flex;justify-content:space-between;align-items:center;padding:10px 8px 14px;font-size:14px;font-weight:700}.status-right{display:flex;gap:6px;align-items:center}.signal{font-size:13px;letter-spacing:-3px;margin-right:3px}
+.topline{display:flex;justify-content:space-between;align-items:center;margin:8px 2px 18px}.eyebrow{color:var(--muted);font-size:13px;font-weight:600;letter-spacing:.2px}.title{font-size:34px;font-weight:750;letter-spacing:-1.2px;margin:2px 0 18px}.avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#a8d5ff,#7b79ff);color:white;font-size:21px;box-shadow:var(--shadow)}
+.search{display:flex;gap:9px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:22px;box-shadow:var(--shadow)}.search span{font-size:18px;color:var(--muted)}.search input{border:0;outline:0;background:transparent;color:var(--text);width:100%;font-size:16px}.search input::placeholder{color:var(--muted)}
+.section-label{font-size:13px;text-transform:uppercase;color:var(--muted);font-weight:700;letter-spacing:.7px;margin:22px 5px 9px}.group{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+.item{display:flex;align-items:center;gap:13px;min-height:63px;padding:10px 14px;width:100%;text-align:left;border:0;background:transparent;position:relative}.item+.item:before{content:"";position:absolute;left:66px;right:0;top:0;height:1px;background:var(--line)}.item:active{background:rgba(120,120,128,.10)}.ico{width:36px;height:36px;flex:0 0 36px;border-radius:10px;display:grid;place-items:center;color:#fff;font-size:19px;font-weight:650}.labelwrap{flex:1;min-width:0}.label{font-size:16px;font-weight:520}.sub{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.25}.chev{font-size:25px;color:#a4a4aa;font-weight:300;margin-left:auto}.value{color:var(--muted);font-size:14px;margin-left:auto;white-space:nowrap}.switch{width:48px;height:29px;border:0;border-radius:20px;background:#85858d;padding:3px;transition:.2s;flex:0 0 auto}.switch:after{content:"";display:block;width:23px;height:23px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:transform .2s}.switch.on{background:var(--green)}.switch.on:after{transform:translateX(19px)}
+.bottom-note{text-align:center;color:var(--muted);font-size:11px;line-height:1.5;margin:25px 18px 0}
+.overlay{position:fixed;inset:0;z-index:5;background:rgba(0,0,0,.28);display:none;align-items:flex-end;justify-content:center;padding:12px}.overlay.show{display:flex}.sheet{width:min(520px,100%);max-height:88vh;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:26px 26px 18px 18px;padding:10px 16px 24px;box-shadow:0 20px 70px #0003;animation:rise .22s ease}.handle{height:5px;width:38px;border-radius:9px;background:#9b9ba2;opacity:.5;margin:0 auto 18px}.sheethead{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.sheethead h2{font-size:23px;letter-spacing:-.5px;margin:0}.close{border:0;background:rgba(130,130,140,.16);border-radius:50%;width:31px;height:31px;font-size:19px}.sheet p{color:var(--muted);line-height:1.5;font-size:14px}.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:12px 0}.panelrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px}.panelrow+.panelrow{border-top:1px solid var(--line)}.panelrow button,.action{border:0;border-radius:12px;background:var(--blue);color:white;padding:10px 14px;font-weight:650}.panelrow select,.panelrow input[type=text],.panelrow input[type=number]{max-width:58%;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--text);padding:8px}.note{font-size:12px;color:var(--muted);line-height:1.45}.range{width:100%;accent-color:var(--blue)}.hide{display:none!important}
+@keyframes rise{from{transform:translateY(24px);opacity:.6}to{transform:translateY(0);opacity:1}}
+@media(min-width:650px){body{padding:22px 0}.app{border-radius:32px;min-height:calc(100vh - 44px);border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden}}
+</style>
 </head>
-<body style="margin:0;padding:0;background-color:#ffffff;display:flex;justify-content:center;align-items:center;height:100vh;font-family:sans-serif;">
-    Redirecting...
+<body>
+<main class="app">
+  <div class="status"><span id="clock">9:41</span><span class="status-right"><span aria-label="Sinyal">▂▄▆</span><span>⌁</span><span>▰</span><span id="batteryText">100%</span></span></div>
+  <div class="topline"><div><div class="eyebrow">iPhone-style • Simulasi</div></div><div class="avatar" title="Profil">☺</div></div>
+  <h1 class="title">Pengaturan</h1>
+  <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Cari pengaturan" autocomplete="off" aria-label="Cari pengaturan"></label>
+
+  <div class="section-label">Koneksi</div>
+  <section class="group" id="connections">
+    <button class="item" data-open="airplane"><span class="ico" style="background:#ff9500">✈</span><span class="labelwrap"><span class="label">Mode Pesawat</span><div class="sub">Matikan koneksi dalam simulasi</div></span><span class="switch" role="switch" tabindex="0" aria-checked="false" data-toggle="airplane"></span></button>
+    <button class="item" data-open="wifi"><span class="ico" style="background:#087cff">◔</span><span class="labelwrap"><span class="label">Wi-Fi</span><div class="sub" id="wifiSub">Tidak terhubung (simulasi)</div></span><span class="switch on" role="switch" tabindex="0" aria-checked="true" data-toggle="wifi"></span></button>
+    <button class="item" data-open="bluetooth"><span class="ico" style="background:#087cff">ᛒ</span><span class="labelwrap"><span class="label">Bluetooth</span><div class="sub" id="btSub">Nyala (simulasi)</div></span><span class="switch on" role="switch" tabindex="0" aria-checked="true" data-toggle="bluetooth"></span></button>
+    <button class="item" data-open="cellular"><span class="ico" style="background:#34c759">▥</span><span class="labelwrap"><span class="label">Jaringan Seluler</span></span><span class="chev">›</span></button>
+    <button class="item" data-open="hotspot"><span class="ico" style="background:#34c759">⦿</span><span class="labelwrap"><span class="label">Hotspot Pribadi</span><div class="sub">Pengaturan tampilan saja</div></span><span class="switch" role="switch" tabindex="0" aria-checked="false" data-toggle="hotspot"></span></button>
+  </section>
+
+  <div class="section-label">Personalisasi</div>
+  <section class="group">
+    <button class="item" data-open="display"><span class="ico" style="background:#62626a">◐</span><span class="labelwrap"><span class="label">Tampilan & Kecerahan</span><div class="sub" id="appearanceSub">Mode terang</div></span><span class="chev">›</span></button>
+    <button class="item" data-open="wallpaper"><span class="ico" style="background:linear-gradient(135deg,#5ac8fa,#5856d6)">✦</span><span class="labelwrap"><span class="label">Wallpaper</span><div class="sub">Pilih warna latar aplikasi</div></span><span class="chev">›</span></button>
+    <button class="item" data-open="sounds"><span class="ico" style="background:#ff2d55">♫</span><span class="labelwrap"><span class="label">Bunyi & Haptik</span></span><span class="chev">›</span></button>
+    <button class="item" data-open="accessibility"><span class="ico" style="background:#007aff">◉</span><span class="labelwrap"><span class="label">Aksesibilitas</span></span><span class="chev">›</span></button>
+  </section>
+
+  <div class="section-label">Perangkat</div>
+  <section class="group">
+    <button class="item" data-open="battery"><span class="ico" style="background:#34c759">▰</span><span class="labelwrap"><span class="label">Baterai</span><div class="sub" id="batterySub">Kesehatan baterai — demo</div></span><span class="chev">›</span></button>
+    <button class="item" data-open="storage"><span class="ico" style="background:#8e8e93">▦</span><span class="labelwrap"><span class="label">Penyimpanan iPhone</span><div class="sub">Data contoh</div></span><span class="chev">›</span></button>
+    <button class="item" data-open="privacy"><span class="ico" style="background:#5856d6">✋</span><span class="labelwrap"><span class="label">Privasi & Keamanan</span></span><span class="chev">›</span></button>
+    <button class="item" data-open="about"><span class="ico" style="background:#8e8e93">ⓘ</span><span class="labelwrap"><span class="label">Mengenai</span><div class="sub">Informasi aplikasi simulasi</div></span><span class="chev">›</span></button>
+  </section>
+  <p class="bottom-note">Pengaturan bergaya iOS • dibuat untuk layar Android<br>Antarmuka simulasi, bukan sistem iOS asli.</p>
+</main>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet"><div class="handle"></div><div class="sheethead"><h2 id="sheetTitle">Pengaturan</h2><button class="close" id="closeSheet" aria-label="Tutup">×</button></div><div id="sheetBody"></div></div>
+</div>
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const state = {airplane:false,wifi:true,bluetooth:true,hotspot:false,dark:false,brightness:80,sound:true,haptics:true,largeText:false,wallpaper:'default'};
+function updateClock(){const d=new Date();$('#clock').textContent=d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit',hour12:false});}
+updateClock();setInterval(updateClock,30000);
+function sync(){
+  $$('[data-toggle]').forEach(el=>{const on=!!state[el.dataset.toggle];el.classList.toggle('on',on);el.setAttribute('aria-checked',String(on));});
+  $('#wifiSub').textContent=state.airplane?'Dimatikan oleh Mode Pesawat':state.wifi?'Tidak terhubung (simulasi)':'Mati';
+  $('#btSub').textContent=state.airplane?'Dimatikan oleh Mode Pesawat':state.bluetooth?'Nyala (simulasi)':'Mati';
+  $('#appearanceSub').textContent=state.dark?'Mode gelap':'Mode terang';
+  document.body.classList.toggle('dark',state.dark);
+  document.documentElement.style.setProperty('--blue',state.wallpaper==='purple'?'#bf5af2':state.wallpaper==='green'?'#30d158':state.wallpaper==='orange'?'#ff9f0a':'#087cff');
+  document.documentElement.style.fontSize=state.largeText?'18px':'16px';
+  $('#batteryText').textContent='100%';
+}
+function toggle(key){if(key==='wifi'||key==='bluetooth'){if(state.airplane){showInfo('Mode Pesawat','Matikan Mode Pesawat terlebih dahulu dalam simulasi ini.');return;}}state[key]=!state[key];sync();}
+$$('[data-toggle]').forEach(el=>{el.addEventListener('click',e=>{e.stopPropagation();toggle(el.dataset.toggle);});el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle(el.dataset.toggle);}});});
+function showInfo(title,body){$('#sheetTitle').textContent=title;$('#sheetBody').innerHTML='<p>'+body+'</p>';$('#overlay').classList.add('show');}
+function openPanel(name){
+ let title='',html='';
+ const row=(label,content)=>`<div class="panelrow"><span>${label}</span>${content}</div>`;
+ const sw=(key)=>`<button class="switch ${state[key]?'on':''}" role="switch" aria-checked="${state[key]}" data-panel-toggle="${key}" aria-label="${key}"></button>`;
+ switch(name){
+ case 'wifi':title='Wi-Fi';html='<p>Kontrol ini hanya mengubah status visual di aplikasi. Tidak mengubah Wi-Fi Android.</p><div class="panel">'+row('Wi-Fi',sw('wifi'))+row('Jaringan',`<span class="value">${state.wifi?'Tidak terhubung':'Mati'}</span>`)+ '</div>';break;
+ case 'bluetooth':title='Bluetooth';html='<p>Simulasi status Bluetooth. Untuk mengubah Bluetooth perangkat, gunakan Pengaturan Android.</p><div class="panel">'+row('Bluetooth',sw('bluetooth'))+'</div>';break;
+ case 'airplane':title='Mode Pesawat';html='<p>Meniru kontrol Mode Pesawat. Tidak mematikan radio perangkat Android.</p><div class="panel">'+row('Mode Pesawat',sw('airplane'))+'</div>';break;
+ case 'hotspot':title='Hotspot Pribadi';html='<p>Kontrol contoh saja; hotspot Android tidak dapat diaktifkan oleh halaman HTML biasa.</p><div class="panel">'+row('Izinkan Akses',sw('hotspot'))+'</div>';break;
+ case 'cellular':title='Jaringan Seluler';html='<div class="panel">'+row('Data Seluler','<span class="value">Atur di Android</span>')+row('SIM','<span class="value">Bergantung perangkat</span>')+'</div><p>Halaman web tidak dapat mengubah pengaturan seluler sistem.</p><button class="action" onclick="openAndroidSettings()">Buka info aplikasi Android</button>';break;
+ case 'display':title='Tampilan & Kecerahan';html='<div class="panel">'+row('Tampilan',`<select id="themeSelect"><option value="light" ${!state.dark?'selected':''}>Terang</option><option value="dark" ${state.dark?'selected':''}>Gelap</option></select>`)+row('Kecerahan simulasi',`<span style="display:flex;gap:8px;align-items:center;min-width:55%"><input class="range" id="brightness" type="range" min="20" max="100" value="${state.brightness}"><span id="brightValue">${state.brightness}%</span></span>`)+row('Teks lebih besar',sw('largeText'))+'</div><p>Kecerahan ini hanya contoh visual dan tidak mengubah kecerahan layar sistem.</p>';break;
+ case 'wallpaper':title='Wallpaper & Warna';html='<p>Pilih warna aksen antarmuka.</p><div class="panel">'+row('Biru standar','<button class="action" data-wall="default">Pilih</button>')+row('Ungu','<button class="action" style="background:#bf5af2" data-wall="purple">Pilih</button>')+row('Hijau','<button class="action" style="background:#30d158;color:#102" data-wall="green">Pilih</button>')+row('Oranye','<button class="action" style="background:#ff9f0a;color:#211" data-wall="orange">Pilih</button>')+'</div>';break;
+ case 'sounds':title='Bunyi & Haptik';html='<p>Preferensi simulasi untuk aplikasi ini.</p><div class="panel">'+row('Efek suara',sw('sound'))+row('Haptik',sw('haptics'))+'</div><p>Efek suara dan getaran sistem tidak diubah.</p>';break;
+ case 'accessibility':title='Aksesibilitas';html='<div class="panel">'+row('Teks lebih besar',sw('largeText'))+row('Kurangi animasi','<span class="value">Segera hadir</span>')+'</div>';break;
+ case 'battery':title='Baterai';html='<div class="panel">'+row('Tingkat baterai','<span class="value">100% (contoh)</span>')+row('Kesehatan baterai','<span class="value">—</span>')+'</div><p>Browser tidak selalu dapat membaca data baterai Android. Nilai di atas hanyalah contoh.</p>';break;
+ case 'storage':title='Penyimpanan';html='<div class="panel">'+row('Digunakan','<span class="value">12,4 GB (contoh)</span>')+row('Tersedia','<span class="value">51,6 GB (contoh)</span>')+'</div><p>Angka contoh, bukan data penyimpanan HP kamu.</p>';break;
+ case 'privacy':title='Privasi & Keamanan';html='<div class="panel">'+row('Izin aplikasi','<span class="value">Dikelola Android</span>')+row('Pelacakan','<span class="value">Tidak digunakan</span>')+'</div><p>Simulasi ini tidak meminta akses kontak, lokasi, kamera, atau mikrofon.</p>';break;
+ case 'about':title='Mengenai';html='<div class="panel">'+row('Nama','<span class="value">iOS Style Settings</span>')+row('Referensi perangkat','<span class="value">iPhone 11</span>')+row('Versi tampilan','<span class="value">26-style demo</span>')+'</div><p>Aplikasi buatan HTML/CSS/JavaScript. Bukan produk Apple dan tidak menjalankan iOS.</p>';break;
+ default:return;
+ }
+ $('#sheetTitle').textContent=title;$('#sheetBody').innerHTML=html;$('#overlay').classList.add('show');
+ $('#sheetBody').querySelectorAll('[data-panel-toggle]').forEach(b=>b.addEventListener('click',()=>{toggle(b.dataset.panelToggle);openPanel(name);}));
+ const ts=$('#themeSelect');if(ts)ts.addEventListener('change',()=>{state.dark=ts.value==='dark';sync();openPanel(name);});
+ const br=$('#brightness');if(br)br.addEventListener('input',()=>{state.brightness=+br.value;$('#brightValue').textContent=br.value+'%';});
+ $('#sheetBody').querySelectorAll('[data-wall]').forEach(b=>b.addEventListener('click',()=>{state.wallpaper=b.dataset.wall;sync();}));
+}
+$$('[data-open]').forEach(b=>b.addEventListener('click',()=>openPanel(b.dataset.open)));
+$('#closeSheet').addEventListener('click',()=>$('#overlay').classList.remove('show'));
+$('#overlay').addEventListener('click',e=>{if(e.target===$('#overlay'))$('#overlay').classList.remove('show');});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#overlay').classList.remove('show');});
+$('#searchInput').addEventListener('input',e=>{const q=e.target.value.toLocaleLowerCase('id');$$('.item').forEach(item=>{item.classList.toggle('hide',!item.innerText.toLocaleLowerCase('id').includes(q));});$$('.section-label').forEach((lab,i)=>{const next=lab.nextElementSibling;lab.classList.toggle('hide',next&&![...next.querySelectorAll('.item')].some(x=>!x.classList.contains('hide')));});});
+function openAndroidSettings(){showInfo('Pengaturan Android','Untuk pengaturan jaringan atau sistem sungguhan, tutup simulasi ini lalu buka aplikasi Pengaturan bawaan Android. Browser tidak bisa membuka semua halaman sistem secara universal.');}
+sync();
+</script>
 </body>
 </html>
